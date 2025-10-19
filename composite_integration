@@ -1,0 +1,116 @@
+#compsite trapezoidal rule
+
+import math
+
+a= #start point 
+b= #end point 
+n= #number of subintervals
+function=
+def comp_trap_rule(f,a,b,n,r):
+    h=(b-a)/n 
+    aprox0 = f(a)+f(b)
+    aprox1=0
+    for i in range(1,n):
+        x = a + i*h
+        aprox1 += f(x)
+
+    print (h*(aprox0+2*aprox1)/2)
+    erro = abs((h*(aprox0+2*aprox1)/2)-r)
+    print(erro)
+
+#tests
+f = math.sin
+a=0
+b=math.pi
+r=2
+
+n=10
+1.9835235375094546
+erro = 0.01647646249054535
+n=20
+1.995885972708715
+erro = 0.004114027291284961
+n=50
+1.9993419830762615
+erro = 0.0006580169237384855
+n=100
+1.9998355038874436
+erro = 0.0001644961125569344
+
+def f(x):
+    return math.exp(2*x)
+a=0
+b=1
+r= 3.194528049465325
+
+n=10
+3.2051693840998072
+0.010641334634482025
+n=20
+3.197189712594375
+0.002661663129049696
+n=50
+3.194953975180699
+0.00042592571537358737
+n=100
+3.194634533023752
+0.00010648355842679535
+#composite simpson's rule
+import math
+
+a= #start point 
+b= #end point 
+n= #number of subintervals
+function=
+def comp_simp_rule(f,a,b,n,r):
+    h=(b-a)/n 
+    aprox0 = f(a)+f(b)
+    aprox1=0
+    aprox2=0
+    for i in range(1,n):
+        x = a + i*h
+        if i%2==0:
+            aprox2 += f(x)
+        else:
+            aprox1 += f(x)
+
+    print (h*(aprox0+2*aprox2+4*aprox1)/3)
+    erro = abs((h*(aprox0+2*aprox2+4*aprox1)/3)-r)
+    print(erro)
+
+#tests
+f = math.sin
+a=0
+b=math.pi
+
+n=10
+2.0001095173150043
+erro = 0.00010951731500430384
+n=20
+2.0000067844418012
+erro = 0.0000067844418012004
+n=50
+2.0000001732531385
+erro = 0.0000001732531385
+n=100
+2.000000010824504
+erro = 0.000000010824504
+
+def f(x):
+    return math.exp(2*x)
+a=0
+b=1
+r= 3.194528049465325
+
+n=10
+3.194556310617694
+0.00002826115236898019
+n=20
+3.194529822092564
+0.0000017726272387719177
+n=50
+3.1945280948899604
+0.00000004542463516443718
+n=100
+3.1945280523047708
+0.000000002839445567559551
